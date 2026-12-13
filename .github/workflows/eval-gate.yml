@@ -59,6 +59,54 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+  # triage — агент у CI (L14). Стартує лише після ЧЕРВОНОГО daily на PR, читає артефакт
+  # eval-report і пише один коментар: гіпотеза + доказ + посилання. Рівень: Read + Compute.
+  # Токен без contents: write; pull-requests: write — лише щоб лишити коментар.
+  # Тригер pull_request, не issue_comment: власний коментар агента його не запускає.
+  triage:
+    needs: daily
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download eval-report of this run
+        uses: actions/download-artifact@v4
+        with:
+          name: eval-report
+          path: reports-ci
+
+      - name: Stand source (read-only context for the proposal)
+        uses: actions/checkout@v4
+        with:
+          repository: sergeytkachenko/paypilot-stand-shared
+          ref: b3b80ed
+          path: stand
+
+      - name: Triage review (read-only)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STAND_DIR: ${{ github.workspace }}/stand
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          ARTIFACT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 evals/agent/triage.py review \
+            --report reports-ci \
+            --run-id "${{ github.run_id }}" \
+            --artifact-url "$ARTIFACT_URL" \
+            --pr-context "PR title: ${PR_TITLE:0:200}" \
+            --out triage-comment.md
+
+      - name: Comment on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file triage-comment.md
+
   release:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'release')
     runs-on: ubuntu-latest
