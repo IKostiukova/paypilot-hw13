@@ -1,0 +1,21 @@
+{
+  "build_id": "B9",
+  "case_id": "RET-108",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app/rag/retriever.py",
+    "change": "Not enough evidence for a code diff: tool_calls is empty, so the agent answered 56 days without calling search_knowledge_base, and the retriever source is not in the provided context; a human should check whether the corpus row 'unauthorized_debit | 45' is retrievable and why the agent skipped the search.",
+    "diff_preview": "",
+    "needs_human": true,
+    "risk": "Guessing at retriever or prompt changes without the retriever source or the corpus row could mask a real retrieval defect or change behaviour for other cases in the daily gate.",
+    "paths": [
+      "app/rag/retriever.py"
+    ],
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

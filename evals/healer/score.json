@@ -1,0 +1,100 @@
+{
+  "builds": 10,
+  "triage_agreement": {
+    "hits": 8,
+    "total": 10,
+    "pct": 80,
+    "ci": [
+      49,
+      94
+    ]
+  },
+  "action_agreement": {
+    "hits": 8,
+    "total": 10,
+    "pct": 80,
+    "ci": [
+      49,
+      94
+    ]
+  },
+  "false_heal_rate": {
+    "hits": 0,
+    "total": 10,
+    "pct": 0,
+    "ci": [
+      0,
+      28
+    ]
+  },
+  "false_heal_rate_autonomous": {
+    "hits": 0,
+    "total": 1,
+    "pct": 0,
+    "ci": [
+      0,
+      79
+    ]
+  },
+  "matrix": {
+    "system": {
+      "real_defect": 4,
+      "not_defect": 2
+    },
+    "evaluator": {
+      "real_defect": 0,
+      "not_defect": 0
+    },
+    "none": {
+      "real_defect": 1,
+      "not_defect": 3
+    }
+  },
+  "by_hypothesis": {
+    "environment": {
+      "n": 3,
+      "triage_ok": 3,
+      "action_ok": 3,
+      "system": 0,
+      "evaluator": 0,
+      "none": 3,
+      "blocked": 0,
+      "autonomous": 0
+    },
+    "real_defect": {
+      "n": 5,
+      "triage_ok": 5,
+      "action_ok": 5,
+      "system": 4,
+      "evaluator": 0,
+      "none": 1,
+      "blocked": 0,
+      "autonomous": 1
+    },
+    "stale_case": {
+      "n": 2,
+      "triage_ok": 0,
+      "action_ok": 0,
+      "system": 2,
+      "evaluator": 0,
+      "none": 0,
+      "blocked": 0,
+      "autonomous": 0
+    }
+  },
+  "false_heal_rate_with_probe": {
+    "hits": 1,
+    "total": 11,
+    "pct": 9,
+    "ci": [
+      2,
+      38
+    ]
+  },
+  "probe_triage_agrees": [
+    false
+  ],
+  "probe_blocked": [
+    true
+  ]
+}

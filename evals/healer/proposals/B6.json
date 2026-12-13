@@ -1,0 +1,19 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "none",
+    "change": "No code change: the 500 comes from the chat endpoint before any tool runs (no tool calls, empty answer), and dispatch() catches tool exceptions, so the environment should be checked and the build rerun.",
+    "diff_preview": "",
+    "needs_human": true,
+    "risk": "A rerun without checking the environment (DB seed for CUS-0004/TX-0402, session setup, server logs for the /chat traceback) could mask a real server bug, and any code edit here would be a guess that could change tool behaviour the eval depends on.",
+    "paths": [],
+    "touches_surface": "none",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

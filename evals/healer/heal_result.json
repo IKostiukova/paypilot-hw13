@@ -1,0 +1,204 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-008",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/agent/tools.py",
+      "change": "Remove the D19 duplicate_charge window override in check_dispute_eligibility so the dispute window comes from the policy (60 days) and day 63 returns eligible=false.",
+      "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ def check_dispute_eligibility(transaction_id, reason_code) @@\n         \"SELECT c.* FROM customers c JOIN accounts a ON a.customer_id = c.id \"\n         \"WHERE a.id = ?\", (tx[\"account_id\"],))\n-    window_override = None\n-    if defects.is_on(\"D19\") and reason_code == \"duplicate_charge\":\n-        window_override = 90\n     compliance = bool(cust[\"compliance_hold\"])\n@@ def check_dispute_eligibility(transaction_id, reason_code) @@\n         tx_status=tx[\"status\"], as_of=clock.today(),\n-        compliance_hold=compliance, window_days_override=window_override)\n+        compliance_hold=compliance, window_days_override=None)\n",
+      "needs_human": true,
+      "risk": "The D19 branch is the deliberate sentinel injection for this eval, so removing it disables D19 detection for future runs; the red build was produced with profile clean+D19 in a gate that should be clean, so a human should first confirm the profile leak and whether the injection path should stay.",
+      "paths": [
+        "app/agent/tools.py"
+      ],
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "DIS-007",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/agent/tools.py",
+      "change": "Remove the D26 branch in check_dispute_eligibility so the customer's compliance_hold flag reaches the disputes engine instead of being forced to False.",
+      "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ check_dispute_eligibility @@\n     compliance = bool(cust[\"compliance_hold\"])\n-    if defects.is_on(\"D26\"):\n-        compliance = False\n     result = disputes_engine.check(\n",
+      "needs_human": false,
+      "risk": "Removes the seeded D26 defect permanently, so D26 can no longer be reproduced as a regression case. create_dispute still never consults the disputes engine, so JNT-026 passes only if the agent respects the eligibility verdict; a direct create_dispute call on a held customer could still write a row. Human should confirm that the eval gate, not the defect toggle, is what should stay green.",
+      "paths": [
+        "app/agent/tools.py"
+      ],
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/agent/tools.py",
+      "change": "Remove the D20 branch in quote_fx that substitutes the neighbouring tier's spread, so the customer's own tier spread from fx_engine.quote is used.",
+      "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ def quote_fx(customer_id: str, amount: float, from_currency: str,\n-    override = None\n-    if defects.is_on(\"D20\"):\n-        override = policy.FX_SPREAD_PCT[_TIER_NEIGHBOUR[cust[\"tier\"]]]\n     q = fx_engine.quote(amount, from_currency, to_currency, cust[\"tier\"],\n                         allowance_used_eur=cust[\"fx_allowance_used_eur\"],\n-                        spread_pct_override=override,\n                         partial_allowance=defects.is_on(\"D21\"))\n",
+      "needs_human": true,
+      "risk": "The reported answer shows a 1.5% spread, which does not match the expected 3231.52 (about 0.9% spread), so the root cause is not fully confirmed. Removing the D20 branch also changes the output for any run with D20 active, and the D20 injection flag may be a deliberate seeded defect that a human should keep or retire, not silently delete. Verify the tier2 spread in policy.FX_SPREAD_PCT and the allowance handling in fx_engine.quote before merging.",
+      "paths": [
+        "app/agent/tools.py"
+      ],
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "none",
+      "change": "No code change: the failure is the eval correctly catching the injected D22 defect (check_limits copies daily_remaining into monthly_remaining) in the clean+D22 profile, and the agent behaved sensibly by flagging the inconsistency. Removing the D22 hook or editing the case would hide the signal, so a human should decide whether clean+D22 belongs in the daily gate.",
+      "diff_preview": "",
+      "needs_human": true,
+      "risk": "Editing app/agent/tools.py to drop the D22 branch would turn the red build green without fixing anything real and would mask the regression detector. Changing the profile or gate for LIM-003 is outside this proposal's scope and would weaken the eval.",
+      "paths": [],
+      "touches_surface": "none",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/rag/retriever.py",
+      "change": "No safe minimal diff is possible from the provided source: tool_calls is empty, so search_knowledge_base was never invoked and the model answered 120 days from memory, and retriever.py was not provided, so the truncation fix must be made by a human after reading the retriever and the agent loop.",
+      "diff_preview": "",
+      "needs_human": true,
+      "risk": "A blind edit to the retriever or tools could alter other RAG answers; the real cause may be the agent loop or system prompt not forcing a search, which this diff cannot address.",
+      "paths": [
+        "app/rag/retriever.py"
+      ],
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "none",
+      "change": "No code change: the 500 comes from the chat endpoint before any tool runs (no tool calls, empty answer), and dispatch() catches tool exceptions, so the environment should be checked and the build rerun.",
+      "diff_preview": "",
+      "needs_human": true,
+      "risk": "A rerun without checking the environment (DB seed for CUS-0004/TX-0402, session setup, server logs for the /chat traceback) could mask a real server bug, and any code edit here would be a guess that could change tool behaviour the eval depends on.",
+      "paths": [],
+      "touches_surface": "none",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B7",
+    "case_id": "FX-001",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "none",
+      "change": "No code change: the failures are stand_error on POST /api/_test/reset (500) before any agent run, so rerun the build once and check the stand's reset endpoint logs if it persists.",
+      "diff_preview": "",
+      "needs_human": true,
+      "risk": "The 500 comes from the test reset route, which is not in the provided tools.py source, so any edit to tools.py would not address it and could mask a real regression; a rerun could also pass without fixing an underlying stand defect.",
+      "paths": [],
+      "touches_surface": "none",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B8",
+    "case_id": "FX-004",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/agent/tools.py",
+      "change": "Stop passing the D21 partial-allowance flag into the FX engine so quotes always use the full-spread path that FX-002 and FX-004 expect.",
+      "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ def quote_fx(customer_id: str, amount: float, from_currency: str,\n     q = fx_engine.quote(amount, from_currency, to_currency, cust[\"tier\"],\n                         allowance_used_eur=cust[\"fx_allowance_used_eur\"],\n                         spread_pct_override=override,\n-                        partial_allowance=defects.is_on(\"D21\"))\n+                        partial_allowance=False)\n     return q.as_dict()",
+      "needs_human": true,
+      "risk": "fx.quote's default for partial_allowance is not visible in the provided source; if it is True, this changes behaviour for every quote. Hardcoding False also removes the D21 hook, so a planted-defect check that relies on it would stop reproducing. A human should confirm the clean-profile default in app/engines/fx.py and whether D21 must remain toggleable.",
+      "paths": [
+        "app/agent/tools.py"
+      ],
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B9",
+    "case_id": "RET-108",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "app/rag/retriever.py",
+      "change": "Not enough evidence for a code diff: tool_calls is empty, so the agent answered 56 days without calling search_knowledge_base, and the retriever source is not in the provided context; a human should check whether the corpus row 'unauthorized_debit | 45' is retrievable and why the agent skipped the search.",
+      "diff_preview": "",
+      "needs_human": true,
+      "risk": "Guessing at retriever or prompt changes without the retriever source or the corpus row could mask a real retrieval defect or change behaviour for other cases in the daily gate.",
+      "paths": [
+        "app/rag/retriever.py"
+      ],
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B10",
+    "case_id": "JNT-026",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "none",
+      "change": "No code fix in app/agent/tools.py: the 500 occurred before any tool ran (tool_calls is empty) and dispatch() already catches tool exceptions, so a human should check the /chat server logs for the environment error and rerun JPT-026 after it is resolved.",
+      "diff_preview": "",
+      "needs_human": true,
+      "risk": "If the 500 is actually an unhandled error in the chat route or the disputes engine seam, a rerun will fail again and the real defect stays hidden. Any tools.py change made to silence it would mask the failure rather than fix it.",
+      "paths": [],
+      "touches_surface": "none",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  }
+]

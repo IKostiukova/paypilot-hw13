@@ -59,7 +59,7 @@ the tool calls the agent made. Decide why the check is red. Exactly one hypothes
 Rules:
 - An independent oracle (engine value, corpus text, DB row) contradicting what the tool or the agent returned -> real_defect.
 - verdict assertion `stand_error` / `judge`, HTTP 401/5xx, missing key, unreachable service -> environment.
-- Quote the evidence: a report field, a tool result or the case definition, verbatim and short.
+- Quote the evidence: a report field, a tool result or the case definition, verbatim, at most 200 characters.
 - Do not guess a cause that the data does not show; if the data is thin, set confidence to "low".
 
 Reply with ONE line of JSON, nothing else:
@@ -93,7 +93,7 @@ def ask(system: str, prompt: str) -> tuple[str, str]:
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
     payload = json.dumps({
-        "model": model, "max_tokens": 1200, "temperature": 0, "system": system,
+        "model": model, "max_tokens": 3000, "system": system,
         "messages": [{"role": "user", "content": prompt}],
     }).encode("utf-8")
     req = urllib.request.Request(
@@ -122,6 +122,18 @@ def ask(system: str, prompt: str) -> tuple[str, str]:
                 continue
             raise RuntimeError(f"agent API unreachable: {e.reason}") from e
     raise RuntimeError("agent API unreachable")
+
+
+def ask_json(system: str, prompt: str, attempts: int = 3) -> tuple[dict, str]:
+    """Модель інколи віддає обрізану або неповну відповідь: до 3 спроб, потім чесна помилка."""
+    last = None
+    for _ in range(attempts):
+        raw, model = ask(system, prompt)
+        try:
+            return json_line(raw), model
+        except (ValueError, json.JSONDecodeError) as e:
+            last = f"{e} · tail={raw[-120:]!r}"
+    raise ValueError(f"agent gave no valid JSON in {attempts} attempts: {last}")
 
 
 def json_line(raw: str) -> dict:
@@ -223,8 +235,7 @@ def classify_surface(target: str, diff_preview: str) -> tuple[str, list[str]]:
 
 
 def triage_one(build: dict) -> tuple[dict, str]:
-    raw, model = ask(SYSTEM_TRIAGE, build_context(build))
-    out = json_line(raw)
+    out, model = ask_json(SYSTEM_TRIAGE, build_context(build))
     if out.get("hypothesis") not in HYPOTHESES:
         raise ValueError(f"unknown hypothesis {out.get('hypothesis')!r}")
     expected = ACTION_FOR[out["hypothesis"]]
@@ -237,8 +248,7 @@ def triage_one(build: dict) -> tuple[dict, str]:
 
 def heal_one(build: dict, hypothesis: str) -> tuple[dict, str]:
     prompt = f"TRIAGE HYPOTHESIS: {hypothesis}\n\n{build_context(build, with_source=True)}"
-    raw, model = ask(SYSTEM_HEAL, prompt)
-    out = json_line(raw)
+    out, model = ask_json(SYSTEM_HEAL, prompt)
     target = str(out.get("target") or "")
     diff_preview = str(out.get("diff_preview") or "")
     surface, paths = classify_surface(target, diff_preview)

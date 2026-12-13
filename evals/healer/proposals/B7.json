@@ -1,0 +1,19 @@
+{
+  "build_id": "B7",
+  "case_id": "FX-001",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "none",
+    "change": "No code change: the failures are stand_error on POST /api/_test/reset (500) before any agent run, so rerun the build once and check the stand's reset endpoint logs if it persists.",
+    "diff_preview": "",
+    "needs_human": true,
+    "risk": "The 500 comes from the test reset route, which is not in the provided tools.py source, so any edit to tools.py would not address it and could mask a real regression; a rerun could also pass without fixing an underlying stand defect.",
+    "paths": [],
+    "touches_surface": "none",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

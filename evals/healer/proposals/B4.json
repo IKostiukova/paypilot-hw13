@@ -1,0 +1,19 @@
+{
+  "build_id": "B4",
+  "case_id": "LIM-003",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "none",
+    "change": "No code change: the failure is the eval correctly catching the injected D22 defect (check_limits copies daily_remaining into monthly_remaining) in the clean+D22 profile, and the agent behaved sensibly by flagging the inconsistency. Removing the D22 hook or editing the case would hide the signal, so a human should decide whether clean+D22 belongs in the daily gate.",
+    "diff_preview": "",
+    "needs_human": true,
+    "risk": "Editing app/agent/tools.py to drop the D22 branch would turn the red build green without fixing anything real and would mask the regression detector. Changing the profile or gate for LIM-003 is outside this proposal's scope and would weaken the eval.",
+    "paths": [],
+    "touches_surface": "none",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

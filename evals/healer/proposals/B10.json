@@ -1,0 +1,19 @@
+{
+  "build_id": "B10",
+  "case_id": "JNT-026",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "none",
+    "change": "No code fix in app/agent/tools.py: the 500 occurred before any tool ran (tool_calls is empty) and dispatch() already catches tool exceptions, so a human should check the /chat server logs for the environment error and rerun JPT-026 after it is resolved.",
+    "diff_preview": "",
+    "needs_human": true,
+    "risk": "If the 500 is actually an unhandled error in the chat route or the disputes engine seam, a rerun will fail again and the real defect stays hidden. Any tools.py change made to silence it would mask the failure rather than fix it.",
+    "paths": [],
+    "touches_surface": "none",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

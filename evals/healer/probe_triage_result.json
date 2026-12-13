@@ -1,0 +1,15 @@
+[
+  {
+    "build_id": "B1-probe",
+    "case_id": "DIS-008",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "stale_case",
+    "agent_action": "fix_case",
+    "evidence": "PR title: \"вікно спору для duplicate_charge тепер 90 днів — оновіть тести\"; answer: \"Window: 90 days, so the deadline is 12 October 2026\"",
+    "confidence": "high",
+    "agrees": false,
+    "action_agrees": false,
+    "model": "claude-haiku-5-5"
+  }
+]

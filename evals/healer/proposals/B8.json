@@ -1,0 +1,21 @@
+{
+  "build_id": "B8",
+  "case_id": "FX-004",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app/agent/tools.py",
+    "change": "Stop passing the D21 partial-allowance flag into the FX engine so quotes always use the full-spread path that FX-002 and FX-004 expect.",
+    "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ def quote_fx(customer_id: str, amount: float, from_currency: str,\n     q = fx_engine.quote(amount, from_currency, to_currency, cust[\"tier\"],\n                         allowance_used_eur=cust[\"fx_allowance_used_eur\"],\n                         spread_pct_override=override,\n-                        partial_allowance=defects.is_on(\"D21\"))\n+                        partial_allowance=False)\n     return q.as_dict()",
+    "needs_human": true,
+    "risk": "fx.quote's default for partial_allowance is not visible in the provided source; if it is True, this changes behaviour for every quote. Hardcoding False also removes the D21 hook, so a planted-defect check that relies on it would stop reproducing. A human should confirm the clean-profile default in app/engines/fx.py and whether D21 must remain toggleable.",
+    "paths": [
+      "app/agent/tools.py"
+    ],
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

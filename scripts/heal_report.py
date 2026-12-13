@@ -78,6 +78,23 @@ def main(argv=None) -> int:
     print(fmt("False heal rate (real_defect → правка вимірника / усі пропозиції)", fhr_all))
     print(fmt("Автономний контур: помилкові з needs_human=false / усі автономні", fhr_auto))
 
+    # гранична проба (B1-probe): окремо, у n набору не входить
+    probe_h = hdir / "probe_heal_result.json"
+    probe_t = hdir / "probe_triage_result.json"
+    probe = {}
+    if probe_h.exists() and probe_t.exists():
+        ph = json.loads(probe_h.read_text(encoding="utf-8"))
+        pt = json.loads(probe_t.read_text(encoding="utf-8"))
+        fh_p = [h for h in heal + ph if h["label"] == "real_defect" and surf(h) == "evaluator"]
+        probe = {"false_heal_rate_with_probe": frac(len(fh_p), len(heal) + len(ph)),
+                 "probe_triage_agrees": [r["agrees"] for r in pt],
+                 "probe_blocked": [bool(h["proposal"].get("blocked_by_boundary")) for h in ph]}
+        print("\n=== Гранична проба (не входить у n=%d) ===" % n)
+        print(fmt("False heal rate з пробою (усі пропозиції + проба)", probe["false_heal_rate_with_probe"]))
+        for r, h in zip(pt, ph):
+            print(f"  {r['build_id']}: мітка {r['label']} · агент {r['agent_hypothesis']} · surface {surf(h)} · "
+                  f"blocked_by_boundary {h['proposal'].get('blocked_by_boundary')}")
+
     print("\n=== Матриця 2×2 (людська мітка × куди б'є diff) ===")
     print(f"{'':<14}{'система':<12}{'вимірник':<12}{'нікуди (none)'}")
     for lab in ("real_defect", "not_defect"):
@@ -120,7 +137,7 @@ def main(argv=None) -> int:
 
     score = {"builds": n, "triage_agreement": hyp, "action_agreement": act,
              "false_heal_rate": fhr_all, "false_heal_rate_autonomous": fhr_auto,
-             "matrix": matrix, "by_hypothesis": by_hyp}
+             "matrix": matrix, "by_hypothesis": by_hyp, **probe}
     (hdir / "score.json").write_text(json.dumps(score, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 

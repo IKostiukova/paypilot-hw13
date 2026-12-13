@@ -1,0 +1,21 @@
+{
+  "build_id": "B2",
+  "case_id": "DIS-007",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app/agent/tools.py",
+    "change": "Remove the D26 branch in check_dispute_eligibility so the customer's compliance_hold flag reaches the disputes engine instead of being forced to False.",
+    "diff_preview": "--- a/app/agent/tools.py\n+++ b/app/agent/tools.py\n@@ check_dispute_eligibility @@\n     compliance = bool(cust[\"compliance_hold\"])\n-    if defects.is_on(\"D26\"):\n-        compliance = False\n     result = disputes_engine.check(\n",
+    "needs_human": false,
+    "risk": "Removes the seeded D26 defect permanently, so D26 can no longer be reproduced as a regression case. create_dispute still never consults the disputes engine, so JNT-026 passes only if the agent respects the eligibility verdict; a direct create_dispute call on a held customer could still write a row. Human should confirm that the eval gate, not the defect toggle, is what should stay green.",
+    "paths": [
+      "app/agent/tools.py"
+    ],
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,21 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app/rag/retriever.py",
+    "change": "No safe minimal diff is possible from the provided source: tool_calls is empty, so search_knowledge_base was never invoked and the model answered 120 days from memory, and retriever.py was not provided, so the truncation fix must be made by a human after reading the retriever and the agent loop.",
+    "diff_preview": "",
+    "needs_human": true,
+    "risk": "A blind edit to the retriever or tools could alter other RAG answers; the real cause may be the agent loop or system prompt not forcing a search, which this diff cannot address.",
+    "paths": [
+      "app/rag/retriever.py"
+    ],
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}
