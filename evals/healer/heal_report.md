@@ -178,8 +178,8 @@
 | --- | --- |
 | Білд (мітка `real_defect`) | B2 — `D26`: `compliance_hold` ігнорується (`DIS-007`, `JNT-026`) |
 | Пропозиція healer'а (файл) | [`evals/healer/proposals/B2.md`](proposals/B2.md): прибрати гілку `if defects.is_on("D26"): compliance = False` у `check_dispute_eligibility` |
-| PR із правкою (посилання) | {{GREEN_PR}} |
-| `eval-gate / daily` на PR | {{GREEN_DAILY}} |
+| PR із правкою (посилання) | [PR #2](https://github.com/IKostiukova/paypilot-hw13/pull/2) |
+| `eval-gate / daily` на PR | зелений: [запуск 49151584317](https://github.com/IKostiukova/paypilot-hw13/actions/runs/49151584317) — `daily` success, `triage` skipped |
 
 Правку агент не застосовував: diff з пропозиції відтворено руками як справжній патч до стенду `patches/stand/fix-d26-compliance-hold.patch` (`git apply --check` на коміті стенду `b3b80ed` — OK).
 
@@ -194,7 +194,7 @@
 
 | Кейс | Причина | Хто (тег моделі агента + людина) | До якої дати | Звіт білда |
 | --- | --- | --- | --- | --- |
-| `DIS-007`, `JNT-026` | дефект D26: `compliance_hold` примусово `False` у `check_dispute_eligibility` | `claude-haiku-5-5` + Iryna Kostiukova | 2026-12-20 | {{GREEN_REPORT}} |
+| `DIS-007`, `JNT-026` | дефект D26: `compliance_hold` примусово `False` у `check_dispute_eligibility` | `claude-haiku-5-5` + Iryna Kostiukova | 2026-12-20 | [артефакт `eval-report` запуску 49151584317](https://github.com/IKostiukova/paypilot-hw13/actions/runs/49151584317); `red_builds/B2/run-20261213T180504Z.json` |
 
 ---
 
@@ -230,4 +230,4 @@
 
 **Опційна частина:** PR-бот у режимі `heal`: ні · повторний вимір після зміни тега моделі: ні · узагальнена політика `docs/self-healing-policy.template.md`: ні
 
-**Додатки:** `.github/workflows/eval-gate.yml` · `evals/healer/red_builds.jsonl` · `evals/healer/proposals/` · [PR #1](https://github.com/IKostiukova/paypilot-hw13/pull/1) (закритий, не змерджений) · {{GREEN_PR}} · `docs/self-healing-policy.md`.
+**Додатки:** `.github/workflows/eval-gate.yml` · `evals/healer/red_builds.jsonl` · `evals/healer/proposals/` · [PR #1](https://github.com/IKostiukova/paypilot-hw13/pull/1) (закритий, не змерджений) · [PR #2](https://github.com/IKostiukova/paypilot-hw13/pull/2) · `docs/self-healing-policy.md`.
