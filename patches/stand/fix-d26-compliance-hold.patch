@@ -1,0 +1,11 @@
+--- a/app/agent/tools.py
++++ b/app/agent/tools.py
+@@ -104,8 +104,6 @@
+     if defects.is_on("D19") and reason_code == "duplicate_charge":
+         window_override = 90
+     compliance = bool(cust["compliance_hold"])
+-    if defects.is_on("D26"):
+-        compliance = False
+     result = disputes_engine.check(
+         reason_code=reason_code, tx_date=date.fromisoformat(tx["date"]),
+         tx_status=tx["status"], as_of=clock.today(),
