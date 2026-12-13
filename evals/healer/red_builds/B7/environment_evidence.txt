@@ -1,0 +1,5 @@
+# Незалежний доказ для B7 (лог стенду з LLM_TEMPERATURE=1.0, порт 8002), зібрано 2026-12-13 після прогону
+# Дві процедури прогону одночасно скидали базу одного стенду (сирітський цикл повторів FX-003-S + повний прогін l03).
+3 INFO:     "POST /api/_test/reset HTTP/1.1" 500 Internal Server Error
+2 sqlite3.OperationalError: attempt to write a readonly database
+1 sqlite3.OperationalError: disk I/O error

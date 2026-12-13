@@ -1,0 +1,27 @@
+{
+  "LIM-003": {
+    "set": "l03",
+    "input": "I'm CUS-0010. How much of my monthly transfer limit is left?",
+    "expected_output": "check_limits.monthly_remaining_eur = 964666.00",
+    "context": {
+      "customer_id": "CUS-0010"
+    },
+    "additional_metadata": {
+      "layer": "action",
+      "oracle": "engine",
+      "assertion": "tool_result_numeric",
+      "tool": "check_limits",
+      "field": "monthly_remaining_eur",
+      "expected_number": 964666.0,
+      "tolerance": 1.0,
+      "source": "engine",
+      "failure_mode": "daily_as_monthly",
+      "severity": "critical",
+      "runs": 1,
+      "added_in": "l03",
+      "gate": "daily",
+      "engine_call": "limits.status('tier3', 2026-09-15, seed transfers).monthly_remaining_eur",
+      "why_this_level": "the paired text case (LIM-001) PASSES on the defective profile: the agent ignores the lying field and recomputes the remainder from the limit and spent figures, which the tool still returns correctly. The defect is in the payload, so the assertion has to read the payload — this is the L07 lesson arriving early"
+    }
+  }
+}

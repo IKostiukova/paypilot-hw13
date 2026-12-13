@@ -14,3 +14,12 @@ dry-run:
 
 compare:
 	docker compose run --rm eval --compare $(A) $(B)
+
+# L14: агент у CI і вимір healer'а (потрібен ANTHROPIC_API_KEY у .env або в середовищі)
+.PHONY: triage heal heal-report
+triage:
+	python3 evals/agent/triage.py triage
+heal:
+	python3 evals/agent/triage.py heal
+heal-report:
+	python3 scripts/heal_report.py --healer-dir evals/healer

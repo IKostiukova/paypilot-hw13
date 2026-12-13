@@ -1,0 +1,54 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "26d72ac166ac",
+  "profile": "clean+D20",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 9.4,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-13T17:58:47+00:00",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0006
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "summary": "9 passed in 0.18s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 80,
+      "failed": 0,
+      "summary": "80 passed in 0.44s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 3231.52 +/-0.02; numbers in answer: [3000.0, 2.0, 1.0, 1.086957, 3260.87, 1.5, 48.91, 3211.96]",
+      "checks": [],
+      "answer": "Your quote for converting EUR 3,000 to USD (tier 2):\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Gross amount:** 3,260.87 USD\n- **Spread (1.5%):** −48.91 USD\n- **Final amount you receive: 3,211.96 USD**\n\nYour free FX allowance is EUR 1,000, of which EUR 800 was already used before this quote. The quot"
+    }
+  ]
+}

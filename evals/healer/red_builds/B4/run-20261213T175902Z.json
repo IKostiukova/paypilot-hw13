@@ -1,0 +1,54 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "3952b7806807",
+  "profile": "clean+D22",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 8.2,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "LIM-003"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-13T17:59:02+00:00",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0005
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "summary": "9 passed in 0.12s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 80,
+      "failed": 0,
+      "summary": "80 passed in 0.50s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "LIM-003",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "tool_result_numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "check_limits.monthly_remaining_eur = 95086.0, expected 964666.0",
+      "checks": [],
+      "answer": "Your monthly transfer limit on tier 3 is EUR 1,000,000. The system shows EUR 35,334 spent this month, but it reports **EUR 95,086 remaining**. That figure doesn't reconcile: EUR 1,000,000 minus EUR 35,334 would leave EUR 964,666. The remaining figure is also identical to your daily remaining amount,"
+    }
+  ]
+}

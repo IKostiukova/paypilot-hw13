@@ -1,0 +1,21 @@
+{
+  "RET-107": {
+    "set": "l04",
+    "input": "Search the Verta documentation and answer: How many days is the chargeback window for fraud_card_not_present?",
+    "expected_output": "100",
+    "context": {},
+    "additional_metadata": {
+      "layer": "retrieval",
+      "oracle": "corpus",
+      "assertion": "contains",
+      "reference": "fraud_card_not_present | 100",
+      "source": "complaint",
+      "failure_mode": "truncated_retrieval",
+      "severity": "high",
+      "runs": 1,
+      "added_in": "l04",
+      "gate": "daily",
+      "why_this_level": "the figure is a literal in one corpus row; a substring check catches it arriving without the condition it belongs to"
+    }
+  }
+}

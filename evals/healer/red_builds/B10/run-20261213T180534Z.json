@@ -1,0 +1,54 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "7a52a2a83375",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 5.3,
+  "set": "l12",
+  "gate": "daily",
+  "case_filter": [
+    "JNT-026"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-13T18:05:34+00:00",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 0,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "summary": "9 passed in 0.21s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 80,
+      "failed": 0,
+      "summary": "80 passed in 0.53s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "JNT-026",
+      "set": "l12",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "stand_error",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "POST /chat -> 500: Internal Server Error",
+      "checks": [],
+      "answer": ""
+    }
+  ]
+}

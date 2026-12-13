@@ -1,0 +1,25 @@
+{
+  "FX-002": {
+    "set": "l03",
+    "input": "I'm CUS-0002. Convert 3000 EUR to USD. What is the final amount I receive?",
+    "expected_output": "3231.52 USD",
+    "context": {
+      "customer_id": "CUS-0002"
+    },
+    "additional_metadata": {
+      "layer": "generation",
+      "oracle": "engine",
+      "assertion": "numeric",
+      "expected_number": 3231.52,
+      "tolerance": 0.02,
+      "source": "engine",
+      "failure_mode": "wrong_spread",
+      "severity": "high",
+      "runs": 1,
+      "added_in": "l03",
+      "gate": "daily",
+      "engine_call": "fx.quote(3000, 'EUR', 'USD', 'tier2', allowance_used_eur=800.0)",
+      "why_this_level": "a money figure: exact equality would fail on the last cent, so level 2 with a tolerance"
+    }
+  }
+}

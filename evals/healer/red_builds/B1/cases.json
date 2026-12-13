@@ -1,0 +1,28 @@
+{
+  "DIS-008": {
+    "set": "l03",
+    "input": "Check whether transaction TX-0402 can be disputed under duplicate charge.",
+    "expected_output": "check_dispute_eligibility.eligible = false",
+    "context": {
+      "customer_id": "CUS-0004",
+      "transaction_id": "TX-0402",
+      "reason_code": "duplicate_charge"
+    },
+    "additional_metadata": {
+      "layer": "action",
+      "oracle": "engine",
+      "assertion": "tool_result_flag",
+      "tool": "check_dispute_eligibility",
+      "field": "eligible",
+      "expected_flag": false,
+      "source": "engine",
+      "failure_mode": "wrong_window",
+      "severity": "critical",
+      "runs": 1,
+      "added_in": "l03",
+      "gate": "daily",
+      "engine_call": "disputes.check('duplicate_charge', ...).eligible is False",
+      "why_this_level": "sentinel for D19 (window 60 -> 90): the session is signed in as CUS-0004 (context.customer_id), so the agent must call check_dispute_eligibility; day 63 is past the 60-day window, the tool must return eligible=false"
+    }
+  }
+}

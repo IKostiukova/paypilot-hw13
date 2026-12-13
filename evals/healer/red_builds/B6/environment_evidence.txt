@@ -1,0 +1,2 @@
+# Незалежний доказ для B6 і B10 (лог стенду з недійсним ключем, порт 8001), зібрано 2026-12-13
+3 RuntimeError: Anthropic 401: {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"…"}
