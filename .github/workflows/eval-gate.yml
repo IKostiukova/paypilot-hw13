@@ -81,11 +81,9 @@ jobs:
           path: reports-ci
 
       - name: Stand source (read-only context for the proposal)
-        uses: actions/checkout@v4
-        with:
-          repository: sergeytkachenko/paypilot-stand-shared
-          ref: b3b80ed
-          path: stand
+        run: |
+          git clone https://github.com/sergeytkachenko/paypilot-stand-shared.git stand
+          git -C stand checkout --quiet b3b80ed
 
       - name: Triage review (read-only)
         env:
